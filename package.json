@@ -1,0 +1,10 @@
+{
+  "name": "lanshare",
+  "private": true,
+  "type": "module",
+  "description": "Share files, text and documents between devices on the same Wi-Fi, encrypted end to end.",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "dev": "python3 -m http.server 8000 --directory web"
+  }
+}

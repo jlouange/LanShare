@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANShare · Connection test</title>
+  <meta name="description" content="Check whether two devices on the same Wi-Fi can connect directly, and how fast.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LANShare <span class="tag">connection test</span></h1>
+      <p class="lead">
+        Find out whether two devices on the same Wi-Fi can connect <strong>directly</strong>,
+        and how fast. Nothing is uploaded: the two devices talk to each other.
+      </p>
+    </header>
+
+    <noscript><p class="notice bad">This page needs JavaScript.</p></noscript>
+    <p id="unsupported" class="notice bad" hidden></p>
+
+    <!-- A status line and an error line, announced to screen readers. -->
+    <p id="status" role="status" class="status" hidden></p>
+    <section id="error" role="alert" class="notice bad" hidden>
+      <strong id="error-headline"></strong>
+      <ul id="error-tips"></ul>
+    </section>
+
+    <!-- Step 0: choose which device you are holding. -->
+    <section id="step-role" class="card">
+      <h2>Which device is this?</h2>
+      <p>Open this page on <strong>both</strong> devices, then pick one role on each.</p>
+      <div class="row">
+        <button id="role-host" class="primary">Device A: start</button>
+        <button id="role-join">Device B: join</button>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="use-stun">
+        Also use Google's public STUN server
+        <small>Only needed to test devices on different networks. Leave off to test the local network.</small>
+      </label>
+    </section>
+
+    <!-- Device A -->
+    <section id="step-host" class="card" hidden>
+      <h2>Device A: start the connection</h2>
+      <ol>
+        <li>
+          <label for="host-offer">Copy this code and send it to Device B (chat, email, anything).</label>
+          <textarea id="host-offer" readonly rows="4" placeholder="Creating code…"></textarea>
+          <button id="host-copy" disabled>Copy code</button>
+        </li>
+        <li>
+          <label for="host-answer">Paste the reply code from Device B here.</label>
+          <textarea id="host-answer" rows="4" placeholder="LS1.…" spellcheck="false"></textarea>
+          <button id="host-connect" class="primary">Connect</button>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Device B -->
+    <section id="step-join" class="card" hidden>
+      <h2>Device B: join</h2>
+      <ol>
+        <li>
+          <label for="join-offer">Paste the code from Device A here.</label>
+          <textarea id="join-offer" rows="4" placeholder="LS1.…" spellcheck="false"></textarea>
+          <button id="join-reply" class="primary">Create reply code</button>
+        </li>
+        <li id="join-answer-step" hidden>
+          <label for="join-answer">Copy this reply code and send it back to Device A.</label>
+          <textarea id="join-answer" readonly rows="4"></textarea>
+          <button id="join-copy">Copy code</button>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Results -->
+    <section id="step-result" class="card" hidden>
+      <h2>Connected</h2>
+      <div id="verdict" class="notice">
+        <strong id="verdict-headline"></strong>
+        <ul id="verdict-advice"></ul>
+      </div>
+      <dl>
+        <dt>Route</dt><dd id="route">checking…</dd>
+        <dt>Latency</dt><dd id="latency">checking…</dd>
+        <dt>Speed</dt><dd id="speed-result">not measured yet</dd>
+      </dl>
+
+      <div class="row">
+        <label for="test-size">Test size</label>
+        <select id="test-size">
+          <option value="8">8 MB (quick)</option>
+          <option value="32" selected>32 MB</option>
+          <option value="128">128 MB (thorough)</option>
+        </select>
+        <button id="run-speed" class="primary">Run speed test</button>
+      </div>
+      <progress id="speed-progress" max="1" value="0" hidden></progress>
+
+      <div class="row">
+        <button id="copy-report">Copy report</button>
+        <button id="start-over">Start over</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Encrypted end to end by WebRTC. Nothing leaves your devices except through the connection you make.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
